@@ -1,0 +1,52 @@
+==============================================
+  Wazalendo SACCO — Registration Simulator
+  (Console Dry-Run)
+==============================================
+
+TEST 1: Valid member — Joseph Opoka
+  >> AMU-001 | Joseph Opoka | CJ112233445566 | 0702345678 | 80000
+  >> OK: Registered — UGX 80,000
+
+TEST 2: Empty NIN rejected
+  >> AMU-001 | Joseph Opoka |  | 0702345678 | 80000
+  >> FAIL: All fields are required.
+
+TEST 3: NIN too short rejected
+  >> AMU-001 | Joseph Opoka | CJ11 | 0702345678 | 80000
+  >> FAIL: NIN must be 14 characters (got 4).
+
+TEST 4: Phone too short rejected
+  >> AMU-001 | Joseph Opoka | CJ112233445566 | 070234 | 80000
+  >> FAIL: Phone must be 10 numeric digits.
+
+TEST 5: Non-numeric phone rejected
+  >> AMU-001 | Joseph Opoka | CJ112233445566 | 070234XYZW | 80000
+  >> FAIL: Phone must be 10 numeric digits.
+
+TEST 6: Negative deposit rejected
+  >> AMU-001 | Joseph Opoka | CJ112233445566 | 0702345678 | -2000
+  >> FAIL: Deposit must be positive.
+
+TEST 7: Valid member — Patricia Owino
+  >> AMU-002 | Patricia Owino | CK987654321098 | 0713456789 | 150000
+  >> OK: Registered — UGX 150,000
+
+TEST 8: Zero deposit rejected
+  >> AMU-002 | Patricia Owino | CK987654321098 | 0713456789 | 0
+  >> FAIL: Deposit must be positive.
+
+==============================================
+  REGISTRATION SUMMARY
+==============================================
+  Attempts   : 8
+  Successful : 2
+  Rejected   : 6
+==============================================
+
+  REGISTERED MEMBERS:
+    AMU-001 | Joseph Opoka              | NIN CJ112233445566 | Phone 0702345678 | UGX 80000
+    AMU-002 | Patricia Owino            | NIN CK987654321098 | Phone 0713456789 | UGX 150000
+
+==============================================
+  End of simulation
+==============================================
